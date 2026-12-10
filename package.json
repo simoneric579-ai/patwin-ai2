@@ -1,0 +1,17 @@
+{
+  "name": "patwin-ai2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PATWIN AI SMC Trading Terminal",
+  "scripts": {
+    "android:sync": "cap sync android",
+    "android:debug": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/core": "^9.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.0"
+  }
+}

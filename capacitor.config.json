@@ -1,0 +1,8 @@
+{
+  "appId": "com.patwin.ai",
+  "appName": "Patwin AI",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
