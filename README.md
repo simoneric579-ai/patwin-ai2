@@ -42,3 +42,12 @@ The root Capacitor config points to `www`. Pushes to main trigger the debug APK 
 - MT5 orders are not enabled by default. Keep `MT5_LIVE_TRADING_ENABLED=false` in the bridge. Persistent trade logs, duplicate-order prevention and authoritative account-level drawdown controls must be implemented and tested before live execution.
 - Never commit API keys, MetaApi tokens, bridge secrets, database URLs or keystores.
 - PostgreSQL is external; Docker Compose does not create a database.
+
+
+## Current deployment source of truth
+- Android uses `www/` via `capacitor.config.json`.
+- Cloudflare Worker source and its canonical Wrangler configuration are in `worker/`; deploy from that directory with `npm install && npm run deploy`.
+- The Worker name is `patwin-ai`, matching `https://patwin-ai.simoneric579.workers.dev`.
+- Configure `GEMINI_API_KEY`, `TWELVE_DATA_API_KEY`, and `FINNHUB_API_KEY` as Cloudflare Worker secrets. Never add these values to the repository.
+- GitHub Actions builds a debug APK on pushes and pull requests to `main`. Worker deployment runs when `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets are configured.
+- FX symbols in six-letter form are translated to the provider's `AAA/BBB` notation. Unsupported provider symbols return the provider error; the app must not invent quotes.
