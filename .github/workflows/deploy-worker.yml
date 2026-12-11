@@ -1,4 +1,4 @@
-name: Deploy Patwin AI Cloudflare Worker
+name: Deploy MUKI AI Cloudflare Worker
 
 on:
   push:
