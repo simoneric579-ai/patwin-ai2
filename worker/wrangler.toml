@@ -12,3 +12,4 @@ GEMINI_MODEL = "gemini-2.5-flash"
 [assets]
 directory = "../www"
 binding = "ASSETS"
+# Deployment pipeline verification trigger: 2026-12-11
