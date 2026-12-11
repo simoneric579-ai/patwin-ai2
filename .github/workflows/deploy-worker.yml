@@ -17,6 +17,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install Worker dependencies
+        working-directory: worker
+        run: npm install
+
+      - name: Validate Worker bundle
+        working-directory: worker
+        run: npx wrangler deploy --dry-run
+
       - name: Check Cloudflare deployment credentials
         id: credentials
         env:
@@ -29,26 +45,6 @@ jobs:
             echo "configured=false" >> "$GITHUB_OUTPUT"
             echo "Cloudflare deploy skipped: configure CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets."
           fi
-
-      - name: Checkout source
-        if: steps.credentials.outputs.configured == 'true'
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        if: steps.credentials.outputs.configured == 'true'
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
-      - name: Install Worker dependencies
-        if: steps.credentials.outputs.configured == 'true'
-        working-directory: worker
-        run: npm install
-
-      - name: Validate Worker bundle
-        if: steps.credentials.outputs.configured == 'true'
-        working-directory: worker
-        run: npx wrangler deploy --dry-run
 
       - name: Deploy Worker
         if: steps.credentials.outputs.configured == 'true'
