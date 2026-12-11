@@ -101,6 +101,7 @@
 <script>
 const DEFAULT_WORKER='https://patwin-ai.simoneric579.workers.dev';
 let worker=localStorage.getItem('patwin_worker')||DEFAULT_WORKER, symbol='XAUUSD', timeframe='1h', candles=[], analysis=null, overlays={ob:true,fvg:true,liq:true};
+if(worker.replace(/\\/$/,'')==='https://patwinai.simoneric579.workers.dev'){worker=DEFAULT_WORKER;localStorage.setItem('patwin_worker',worker);}
 const $=id=>document.getElementById(id);
 function toggleMenu(){ $('sidebar').classList.toggle('open');$('scrim').classList.toggle('show');$('scrim').classList.toggle('hidden'); }
 function setWorkerStatus(ok,msg){$('workerDot').className='status-dot '+(ok?'ok':'err');$('workerStatus').textContent=msg;$('workerHost').textContent=worker;}
